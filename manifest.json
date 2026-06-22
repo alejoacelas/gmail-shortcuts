@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Keyboard Shortcuts",
+  "version": "1.0",
+  "description": "Keyboard-driven email management mode for Gmail inbox triage",
+  "permissions": ["debugger"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
